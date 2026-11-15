@@ -41,7 +41,7 @@ public interface InputDevice<T> {
     /**
      * Identification of the controller during this session.
      *
-     * @return The controller id.
+     * @return The player id.
      */
     int playerId();
 

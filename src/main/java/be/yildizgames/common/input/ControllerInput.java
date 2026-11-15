@@ -81,5 +81,5 @@ public enum ControllerInput {
 
     RIGHT,
 
-    DOWN,
+    DOWN
 }
