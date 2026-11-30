@@ -49,6 +49,10 @@ public abstract class UseAsController<F> implements UseAs<F, ControllerInput> {
             return ControllerInput.BUTTON_R1;
         } else if (from == buttonR2()) {
             return ControllerInput.BUTTON_R2;
+        } else if (from == buttonStart()) {
+            return ControllerInput.START;
+        } else if(from == buttonSelect()) {
+            return ControllerInput.SELECT;
         }
         return ControllerInput.NOTHING;
     }
@@ -67,5 +71,7 @@ public abstract class UseAsController<F> implements UseAs<F, ControllerInput> {
     protected abstract F buttonL2();
     protected abstract F buttonR1();
     protected abstract F buttonR2();
+    protected abstract F buttonStart();
+    protected abstract F buttonSelect();
 
 }

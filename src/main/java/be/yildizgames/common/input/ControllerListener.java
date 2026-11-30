@@ -168,30 +168,6 @@ public interface ControllerListener {
     }
 
     /**
-     * Triggered when the controller dpad up left is pressed.
-     */
-    default void controllerPressUpLeft(ControllerDevice controller) {
-    }
-
-    /**
-     * Triggered when the controller dpad up left is released.
-     */
-    default void controllerReleaseUpLeft(ControllerDevice controller) {
-    }
-
-    /**
-     * Triggered when the controller dpad down left is pressed.
-     */
-    default void controllerPressDownLeft(ControllerDevice controller) {
-    }
-
-    /**
-     * Triggered when the controller dpad down left is released.
-     */
-    default void controllerReleaseDownLeft(ControllerDevice controller) {
-    }
-
-    /**
      * Triggered when the controller dpad up is pressed.
      */
     default void controllerPressUp(ControllerDevice controller) {
@@ -213,30 +189,6 @@ public interface ControllerListener {
      * Triggered when the controller dpad right is released.
      */
     default void controllerReleaseRight(ControllerDevice controller) {
-    }
-
-    /**
-     * Triggered when the controller dpad up right is pressed.
-     */
-    default void controllerPressUpRight(ControllerDevice controller) {
-    }
-
-    /**
-     * Triggered when the controller dpad up right is released.
-     */
-    default void controllerReleaseUpRight(ControllerDevice controller) {
-    }
-
-    /**
-     * Triggered when the controller dpad down right is pressed.
-     */
-    default void controllerPressDownRight(ControllerDevice controller) {
-    }
-
-    /**
-     * Triggered when the controller dpad down right is released.
-     */
-    default void controllerReleaseDownRight(ControllerDevice controller) {
     }
 
     /**
