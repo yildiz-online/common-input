@@ -17,8 +17,7 @@
  * Modules for the common input.
  * @author Grégory Van den Borre
  */
-open module be.yildizgames.common.input {
-
+module be.yildizgames.common.input {
 
     exports be.yildizgames.common.input;
 }
