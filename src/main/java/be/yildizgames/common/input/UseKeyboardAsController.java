@@ -21,7 +21,7 @@ package be.yildizgames.common.input;
  *
  * @author Grégory Van den Borre
  */
-public class UseKeyboardAsController implements UseAs<KeyboardInput, ControllerInput> {
+public class UseKeyboardAsController implements UseAs<KeyboardInput, ControllerInput>, ControllerListener, KeyboardListener {
 
     private final KeyboardInput button1;
     private final KeyboardInput button2;
@@ -37,6 +37,9 @@ public class UseKeyboardAsController implements UseAs<KeyboardInput, ControllerI
     private final KeyboardInput down;
     private final KeyboardInput left;
     private final KeyboardInput right;
+
+    private final ControllerDevice controller;
+    private final ModifiableControllerState state;
 
     public UseKeyboardAsController(
             KeyboardInput button1,
@@ -68,6 +71,28 @@ public class UseKeyboardAsController implements UseAs<KeyboardInput, ControllerI
         this.down = down;
         this.left = left;
         this.right = right;
+        this.state = new ModifiableControllerState();
+        this.controller = new ControllerDevice() {
+            @Override
+            public String modelName() {
+                return "keyboard";
+            }
+
+            @Override
+            public String modelGuid() {
+                return "keyboard";
+            }
+
+            @Override
+            public int playerId() {
+                return 0;
+            }
+
+            @Override
+            public ControllerState currentState() {
+                return state;
+            }
+        };
     }
 
     @Override
@@ -102,5 +127,93 @@ public class UseKeyboardAsController implements UseAs<KeyboardInput, ControllerI
             return ControllerInput.START;
         }
         return ControllerInput.NOTHING;
+    }
+
+    @Override
+    public boolean keyPressed(KeyboardInput key) {
+        var controllerInput = from(key);
+        this.state.press(controllerInput);
+        return switch (from(key)) {
+            case UP -> {
+                this.controllerPressUp(this.controller);
+                yield true;
+            }
+            case DOWN -> {
+                this.controllerPressDown(this.controller);
+                yield true;
+            }
+            case LEFT -> {
+                this.controllerPressLeft(this.controller);
+                yield true;
+            }
+            case RIGHT -> {
+                this.controllerPressRight(this.controller);
+                yield true;
+            }
+            case START -> {
+                this.controllerPressStart(this.controller);
+                yield true;
+            }
+            case SELECT -> {
+                this.controllerPressSelect(this.controller);
+                yield true;
+            }
+            case BUTTON1 -> {
+                this.controllerPress1(this.controller);
+                yield true;
+            }
+            case BUTTON2 -> {
+                this.controllerPress2(this.controller);
+                yield true;
+            }
+            case BUTTON3 -> {
+                this.controllerPress3(this.controller);
+                yield true;
+            }
+            case BUTTON4 -> {
+                this.controllerPress4(this.controller);
+                yield true;
+            }
+            case BUTTON_L1 -> {
+                this.controllerPressL1(this.controller);
+                yield true;
+            }
+            case BUTTON_L2 -> {
+                this.controllerPressL2(this.controller);
+                yield true;
+            }
+            case BUTTON_R1 -> {
+                this.controllerPressR1(this.controller);
+                yield true;
+            }
+            case BUTTON_R2 -> {
+                this.controllerPressR2(this.controller);
+                yield true;
+            }
+            default -> false;
+        };
+    }
+
+    @Override
+    public void keyReleased(KeyboardInput key) {
+        var controllerInput = from(key);
+        this.state.release(controllerInput);
+        switch (controllerInput) {
+            case UP -> this.controllerReleaseUp(this.controller);
+            case DOWN -> this.controllerReleaseDown(this.controller);
+            case LEFT -> this.controllerReleaseLeft(this.controller);
+            case RIGHT -> this.controllerReleaseRight(this.controller);
+            case START -> this.controllerReleaseStart(this.controller);
+            case SELECT -> this.controllerReleaseSelect(this.controller);
+            case BUTTON1 -> this.controllerRelease1(this.controller);
+            case BUTTON2 -> this.controllerRelease2(this.controller);
+            case BUTTON3 -> this.controllerRelease3(this.controller);
+            case BUTTON4 -> this.controllerRelease4(this.controller);
+            case BUTTON_L1 -> this.controllerReleaseL1(this.controller);
+            case BUTTON_L2 -> this.controllerReleaseL2(this.controller);
+            case BUTTON_R1 -> this.controllerReleaseR1(this.controller);
+            case BUTTON_R2 -> this.controllerReleaseR2(this.controller);
+
+        }
     }
 }
