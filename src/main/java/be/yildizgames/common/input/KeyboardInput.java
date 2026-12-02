@@ -149,6 +149,57 @@ public enum KeyboardInput {
     STAR,
     AMPERSAND,
     DOLLAR,
-    DELETE
+    DELETE,
+    UNDERSCORE, PIPE;
 
+    public static KeyboardInput fromChar(char c) {
+        return switch (c) {
+            case 'q' -> KeyboardInput.Q;
+            case 'w' -> KeyboardInput.W;
+            case 'e' -> KeyboardInput.E;
+            case 'r' -> KeyboardInput.R;
+            case 't' -> KeyboardInput.T;
+            case 'y' -> KeyboardInput.Y;
+            case 'u' -> KeyboardInput.U;
+            case 'i' -> KeyboardInput.I;
+            case 'o' -> KeyboardInput.O;
+            case 'p' -> KeyboardInput.P;
+            case 'a' -> KeyboardInput.A;
+            case 's' -> KeyboardInput.S;
+            case 'd' -> KeyboardInput.D;
+            case 'f' -> KeyboardInput.F;
+            case 'g' -> KeyboardInput.G;
+            case 'h' -> KeyboardInput.H;
+            case 'j' -> KeyboardInput.J;
+            case 'k' -> KeyboardInput.K;
+            case 'm' -> KeyboardInput.M;
+            case 'n' -> KeyboardInput.N;
+            case '0' -> KeyboardInput.DIGIT0;
+            case '1' -> KeyboardInput.DIGIT1;
+            case '2' -> KeyboardInput.DIGIT2;
+            case '3' -> KeyboardInput.DIGIT3;
+            case '4' -> KeyboardInput.DIGIT4;
+            case '5' -> KeyboardInput.DIGIT5;
+            case '6' -> KeyboardInput.DIGIT6;
+            case '7' -> KeyboardInput.DIGIT7;
+            case '8' -> KeyboardInput.DIGIT8;
+            case '9' -> KeyboardInput.DIGIT9;
+            case '-' -> KeyboardInput.SUBTRACT;
+            case '_' -> KeyboardInput.UNDERSCORE;
+            case '.' -> KeyboardInput.PERIOD;
+            case '?' -> KeyboardInput.INTERROGATION;
+            case ',' -> KeyboardInput.COMMA;
+            case '!' -> KeyboardInput.EXCLAMATION;
+            case '+' -> KeyboardInput.PLUS;
+            case '*' -> KeyboardInput.STAR;
+            case '/' -> KeyboardInput.SLASH;
+            case '=' -> KeyboardInput.EQUALS;
+            case '\\' -> KeyboardInput.BACK_SLASH;
+            case '|' -> KeyboardInput.PIPE;
+            case '$' -> KeyboardInput.DOLLAR;
+            case '&' -> KeyboardInput.AMPERSAND;
+            //FIXME add missing entries
+            default -> KeyboardInput.NOTHING;
+        };
+    }
 }
